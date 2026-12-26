@@ -1199,7 +1199,7 @@ const navList=a=>{if(!FBON)return a;a=[['money','Main Dashboard'],['cls','🏫 C
 if(!r.some(x=>x[0]===tab)&&r.length)tab=r[0][0];return r};
 const em=u=>u.includes('@')?u.trim().toLowerCase():u.trim().toLowerCase().replace(/\s+/g,'')+'@academy.app';
 function loginView(){loadCfg().then(()=>{const b=$('ppb');if(b&&!PCFG.on)b.style.display='none'}).catch(()=>{});$('nav').innerHTML='';$('ex').innerHTML='';$('v').innerHTML=`<div class="card"><h2>🔐 Login</h2><label>Username</label><input id="lu" autocapitalize="none" autocomplete="username"><label>Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><div style="margin-top:10px"><button class="p" onclick="login()">Login</button></div><div id="le" class="rd" style="margin-top:8px"></div></div><button id="ppb" onclick="location.hash='parents';location.reload()" style="display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:14px;background:linear-gradient(135deg,#f2a900,#e8590c,#c2255c);color:#fff;font-size:18px;font-weight:800;box-shadow:0 6px 16px #0004">Parents Portal</button>`}
-async function login(){try{$('le').textContent='...';await AU.signInWithEmailAndPassword(em($('lu').value),$('lp').value)}catch(e){$('le').textContent='Username ya password galat hai'}}
+async function login(){try{$('le').textContent='...';await AU.signInWithEmailAndPassword(em($('lu').value),$('lp').value)}catch(e){$('le').textContent='Username ya password galat hai ['+(e.code||e.message)+']'}}
 function logout(){sessionStorage.removeItem('sid');AU.signOut()}
 function toSchools(){sessionStorage.removeItem('sid');location.reload()}
 function openSchool(id){sessionStorage.setItem('sid',id);location.reload()}
